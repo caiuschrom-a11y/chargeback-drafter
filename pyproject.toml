@@ -1,0 +1,17 @@
+[project]
+name = "chargeback-drafter"
+version = "0.1.0"
+description = "Drafts chargeback dispute responses for Stripe/Square/Adyen merchants. Compiles evidence + writes the rebuttal letter. $99/dispute or $499/mo unlimited."
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.39.0", "click>=8.1.0", "pydantic>=2.9.0",
+    "stripe>=11.0.0", "tenacity>=9.0.0", "pyyaml>=6.0.0",
+]
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+[project.scripts]
+chargeback = "src.cli:cli"
